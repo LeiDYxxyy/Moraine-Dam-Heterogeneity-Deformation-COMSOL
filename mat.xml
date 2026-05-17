@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<archive>
+  <model>
+    <material tag="mat1" type="Common" component="">
+      <info tag="&#x7ec4;&#x5206;"/>
+      <propertyGroup tag="def">
+        <func tag="k_liquid_2" oper="Piecewise">
+          <label label="Piecewise"/>
+          <set name="arg" value="T"/>
+          <set name="pieces" value="{{'275.0','370.0','-0.9003748+0.008387698*T^1-1.118205E-5*T^2'}}"/>
+          <set name="argunit" value="K"/>
+          <set name="fununit" value="W/(m*K)"/>
+        </func>
+        <func tag="alpha_liquid_2" oper="Piecewise">
+          <label label="Piecewise 1"/>
+          <set name="arg" value="T"/>
+          <set name="pieces" value="{{'273.15','283.0','0.01032507-7.62815E-5*T^1+1.412474E-7*T^2'},{'283.0','373.16','-0.00246418935+1.947611E-5*T^1-5.049672E-8*T^2+4.616995E-11*T^3'}}"/>
+          <set name="argunit" value="K"/>
+          <set name="fununit" value="1/K"/>
+        </func>
+        <func tag="C_liquid_2" oper="Piecewise">
+          <label label="Piecewise 2"/>
+          <set name="arg" value="T"/>
+          <set name="pieces" value="{{'293.0','373.16','4035.84079+0.492312034*T^1'}}"/>
+          <set name="argunit" value="K"/>
+          <set name="fununit" value="J/(kg*K)"/>
+        </func>
+        <func tag="HC_liquid_2" oper="Piecewise">
+          <label label="Piecewise 3"/>
+          <set name="arg" value="T"/>
+          <set name="pieces" value="{{'293.0','373.16','72.6451184+0.00886161577*T^1'}}"/>
+          <set name="argunit" value="K"/>
+          <set name="fununit" value="J/(mol*K)"/>
+        </func>
+        <func tag="VP_liquid_2" oper="Piecewise">
+          <label label="Piecewise 4"/>
+          <set name="arg" value="T"/>
+          <set name="pieces" value="{{'280.0','600.0','(exp((-2.00512183e+03/T-5.56570000e-01*log10(T)+9.89879000e+00-1.11169009e+07/T^3)*log(10.0)))*1.33320000e+02'}}"/>
+          <set name="argunit" value="K"/>
+          <set name="fununit" value="Pa"/>
+        </func>
+        <func tag="rho_liquid_2" oper="Piecewise">
+          <label label="Piecewise 5"/>
+          <set name="arg" value="T"/>
+          <set name="pieces" value="{{'273.15','283.0','972.757815+0.2084*T^1-4.0E-4*T^2'},{'283.0','373.16','345.28+5.749816*T^1-0.0157244*T^2+1.264375E-5*T^3'}}"/>
+          <set name="argunit" value="K"/>
+          <set name="fununit" value="kg/m^3"/>
+        </func>
+        <func tag="TD_liquid_2" oper="Piecewise">
+          <label label="Piecewise 6"/>
+          <set name="arg" value="T"/>
+          <set name="pieces" value="{{'273.15','333.16','8.04E-8+2.0E-10*T^1'}}"/>
+          <set name="argunit" value="K"/>
+          <set name="fununit" value="m^2/s"/>
+        </func>
+        <func tag="eta_liquid_1" oper="Piecewise">
+          <label label="Piecewise 7"/>
+          <set name="arg" value="T"/>
+          <set name="pieces" value="{{'265.0','423.16','exp(3.48378315E-09*T^4 - 5.27092524E-06*T^3 + 3.02511035E-03*T^2 - 7.90657912E-01*T + 7.19634916E+01)'}}"/>
+          <set name="argunit" value="K"/>
+          <set name="fununit" value="Pa*s"/>
+        </func>
+        <func tag="SurfF" oper="Piecewise">
+          <label label="Piecewise 8"/>
+          <set name="arg" value="T"/>
+          <set name="pieces" value="{{'274.0','568.0','0.0774685638+2.071003E-4*T^1-1.23147E-6*T^2+2.344068E-9*T^3-3.033107E-12*T^4+1.758716E-15*T^5'},{'568.0','647.0','-109.3735+0.9291756*T^1-0.003154159*T^2+5.351438E-6*T^3-4.539449E-9*T^4+1.540327E-12*T^5'}}"/>
+          <set name="argunit" value="K"/>
+          <set name="fununit" value="N/m"/>
+        </func>
+        <set name="thermalconductivity" value="{'k_liquid_2(T)','0','0','0','k_liquid_2(T)','0','0','0','k_liquid_2(T)'}"/>
+        <setPropertyInfo name="thermalconductivity" info="&#x5f15;&#x7528;: M.L.V. Ramires, C.A. Nieto de Castro, Y. Nagasaka, A. Nagashima, M.J. Assaei and W.A. Wakeham, Journal of Physical and Chemical Reference Data, v24, No. 3, p1377 (1995) available online at https://srd.nist.gov/jpcrdreprint/1.555963.pdf&#xa;&#x6ce8;: Tmp near 0C (273K), 1% error"/>
+        <set name="thermalexpansioncoefficient" value="{'(alpha_liquid_2(T)+(Tempref-293[K])*if(abs(T-Tempref)&gt;1e-3,(alpha_liquid_2(T)-alpha_liquid_2(Tempref))/(T-Tempref),d(alpha_liquid_2(T),T)))/(1+alpha_liquid_2(Tempref)*(Tempref-293[K]))','0','0','0','(alpha_liquid_2(T)+(Tempref-293[K])*if(abs(T-Tempref)&gt;1e-3,(alpha_liquid_2(T)-alpha_liquid_2(Tempref))/(T-Tempref),d(alpha_liquid_2(T),T)))/(1+alpha_liquid_2(Tempref)*(Tempref-293[K]))','0','0','0','(alpha_liquid_2(T)+(Tempref-293[K])*if(abs(T-Tempref)&gt;1e-3,(alpha_liquid_2(T)-alpha_liquid_2(Tempref))/(T-Tempref),d(alpha_liquid_2(T),T)))/(1+alpha_liquid_2(Tempref)*(Tempref-293[K]))'}"/>
+        <setPropertyInfo name="thermalexpansioncoefficient" info="&#x5f15;&#x7528;: CRC Handbook of Chemistry and Physics, 79th edition, Editor D.R. Lide, p6-3 (1998)&#xa;&#x6ce8;: the reference temperature is 20C (293K), Tmp near 0C (273K), calculated from the density&#xa;&#x53c2;&#x8003;&#x6e29;&#x5ea6;: 293.00[K]"/>
+        <set name="heatcapacity" value="C_liquid_2(T)"/>
+        <setPropertyInfo name="heatcapacity" info="&#x5f15;&#x7528;: L.B. Pankratz, Thermodynamic Properties of Elements and Oxides, US Bureau of Mines Bulletin 672 (1982)&#xa;&#x6ce8;: Tmp near 0C (273K)"/>
+        <set name="HC" value="HC_liquid_2(T)"/>
+        <setPropertyInfo name="HC" info="&#x5f15;&#x7528;: L.B. Pankratz, Thermodynamic Properties of Elements and Oxides, US Bureau of Mines Bulletin 672 (1982)&#xa;&#x6ce8;: Tmp near 0C (273K)"/>
+        <set name="VP" value="VP_liquid_2(T)"/>
+        <setPropertyInfo name="VP" info="&#x5f15;&#x7528;: K.N. Marsh, Recommended Reference Materials for the Realization of Physicochemical Properties, Blackwell Publications, Oxford (1987)&#xa;&#x6ce8;: Tmp near 0C (273K)"/>
+        <set name="density" value="rho_liquid_2(T)"/>
+        <setPropertyInfo name="density" info="&#x5f15;&#x7528;: CRC Handbook of Chemistry and Physics, 79th edition, Editor D.R. Lide, p6-3 (1998)&#xa;&#x6ce8;: Tmp near 0C (273K)"/>
+        <set name="TD" value="TD_liquid_2(T)"/>
+        <setPropertyInfo name="TD" info="&#x5f15;&#x7528;: D.W. James, Journal of Materials Science, v3, p540 (1968)&#xa;&#x6ce8;: Tmp near 0C (273K), triple distilled, de-ionized water, 5.3% error"/>
+        <set name="dynamicviscosity" value="eta_liquid_1(T)"/>
+        <setPropertyInfo name="dynamicviscosity" info="&#x5f15;&#x7528;: J. Kestin, M. Sokolov and W.A. Wakeham, Journal of Physical and Chemical Reference Data, v7, No. 3, p941 (1978) available online at https://srd.nist.gov/jpcrdreprint/1.555581.pdf&#xa;&#x6ce8;: Tmp near 0C (273K)"/>
+        <set name="SurfF" value="SurfF(T)"/>
+        <setPropertyInfo name="SurfF" info="&#x5f15;&#x7528;: N.B. Vargaftik, B.N. Volkov, L.D. Voljak, Journal of Physical and Chemical Reference Data, v12, No. 3, p817 (1983) available online at https://srd.nist.gov/jpcrdreprint/1.555688.pdf&#xa;&#x6ce8;: Tmp near 0C (273K), in H2O vapor"/>
+        <set name="emissivity" value="0.96"/>
+        <addInput quantity="temperature"/>
+        <addInput quantity="strainreferencetemperature"/>
+      </propertyGroup>
+      <propertyGroup tag="ThermalExpansion" type="ThermalExpansion" descr="&#x70ed;&#x81a8;&#x80c0;">
+        <func tag="dL_liquid_2" oper="Piecewise">
+          <label label="Piecewise"/>
+          <set name="arg" value="T"/>
+          <set name="pieces" value="{{'273.15','283.0','0.00848615773-6.947021E-5*T^1+1.333373E-7*T^2'},{'283.0','373.16','0.232446447-0.002030447*T^1+5.510259E-6*T^2-4.395999E-9*T^3'}}"/>
+          <set name="argunit" value="K"/>
+        </func>
+        <func tag="CTE_liquid_2" oper="Piecewise">
+          <label label="Piecewise 1"/>
+          <set name="arg" value="T"/>
+          <set name="pieces" value="{{'273.15','283.0','-6.947321E-5+2.666746E-7*T^1'},{'283.0','293.0','-0.0136371499+8.893977E-5*T^1-1.43925E-7*T^2'},{'293.0','373.16','-0.00203045035+1.102052E-5*T^1-1.3188E-8*T^2'}}"/>
+          <set name="argunit" value="K"/>
+          <set name="fununit" value="1/K"/>
+        </func>
+        <set name="alphatan" value="{'CTE_liquid_2(T)','0','0','0','CTE_liquid_2(T)','0','0','0','CTE_liquid_2(T)'}"/>
+        <setPropertyInfo name="alphatan" info="&#x5f15;&#x7528;: CRC Handbook of Chemistry and Physics, 79th edition, Editor D.R. Lide, p6-3 (1998)&#xa;&#x6ce8;: Tmp near 0C (273K), calculated from the density"/>
+        <set name="dL" value="{'(dL_liquid_2(T)-dL_liquid_2(Tempref))/(1+dL_liquid_2(Tempref))','0','0','0','(dL_liquid_2(T)-dL_liquid_2(Tempref))/(1+dL_liquid_2(Tempref))','0','0','0','(dL_liquid_2(T)-dL_liquid_2(Tempref))/(1+dL_liquid_2(Tempref))'}"/>
+        <setPropertyInfo name="dL" info="&#x5f15;&#x7528;: CRC Handbook of Chemistry and Physics, 79th edition, Editor D.R. Lide, p6-3 (1998)&#xa;&#x6ce8;: the reference temperature is 20C (293K), Tmp near 0C (273K), calculated from the density&#xa;&#x53c2;&#x8003;&#x6e29;&#x5ea6;: 293.00[K]"/>
+        <addInput quantity="temperature"/>
+        <addInput quantity="strainreferencetemperature"/>
+      </propertyGroup>
+      <label label="H2O (water) [liquid]"/>
+      <set name="info" value="{{'&#x7ec4;&#x5206;','','11.19 H, 88.81 O (wt%) or 66.67 H, 33.33 O (at%), MW = 18.02 g/mol'}}"/>
+    </material>
+    <material tag="mat3" type="Common" component="">
+      <info tag="&#x7ec4;&#x5206;"/>
+      <propertyGroup tag="def">
+        <func tag="k_solid_1" oper="Piecewise">
+          <label label="Piecewise"/>
+          <set name="arg" value="T"/>
+          <set name="pieces" value="{{'4.0','20.0','-193.511896+122.5981*T^1-15.051*T^2+0.7068668*T^3-0.0110873*T^4-2.469145E-5*T^5'},{'20.0','50.0','333.225477-35.27068*T^1+1.64663*T^2-0.03929092*T^3+4.683749E-4*T^4-2.210199E-6*T^5'},{'50.0','190.0','48.4761124-1.439259*T^1+0.0198124*T^2-1.380492E-4*T^3+4.753271E-7*T^4-6.444549E-10*T^5'},{'190.0','273.16','9.820371-0.0490548*T^1+7.59761E-5*T^2'}}"/>
+          <set name="argunit" value="K"/>
+          <set name="fununit" value="W/(m*K)"/>
+        </func>
+        <func tag="Syt_solid_tension_1" oper="Piecewise">
+          <label label="Piecewise 1"/>
+          <set name="arg" value="T"/>
+          <set name="pieces" value="{{'233.0','273.16','6523530.0-15695.24*T^1'}}"/>
+          <set name="argunit" value="K"/>
+          <set name="fununit" value="Pa"/>
+        </func>
+        <func tag="alpha_solid_1" oper="Piecewise">
+          <label label="Piecewise 2"/>
+          <set name="arg" value="T"/>
+          <set name="pieces" value="{{'73.0','273.15','2.268427E-5+1.241259E-7*T^1'}}"/>
+          <set name="argunit" value="K"/>
+          <set name="fununit" value="1/K"/>
+        </func>
+        <func tag="C_solid_1" oper="Piecewise">
+          <label label="Piecewise 3"/>
+          <set name="arg" value="T"/>
+          <set name="pieces" value="{{'1.0','11.5','0.0322768206-0.0625497724*T^1+0.041262709*T^2+0.00214809931*T^3+0.00220436861*T^4-1.85939271E-4*T^5+6.06916158E-6*T^6'},{'11.5','70.0','128.784663-36.1669218*T^1+3.55103761*T^2-0.130888589*T^3+0.00255511379*T^4-2.54437769E-5*T^5+1.01485848E-7*T^6'},{'70.0','273.16','-159.581961+15.1697973*T^1-0.0758477319*T^2+3.14687969E-4*T^3-4.81252851E-7*T^4'}}"/>
+          <set name="argunit" value="K"/>
+          <set name="fununit" value="J/(kg*K)"/>
+        </func>
+        <func tag="HC_solid_1" oper="Piecewise">
+          <label label="Piecewise 4"/>
+          <set name="arg" value="T"/>
+          <set name="pieces" value="{{'1.0','11.5','5.80982763E-4-0.00112589589*T^1+7.42728756E-4*T^2+3.86657889E-5*T^3+3.96786348E-5*T^4-3.34690687E-6*T^5+1.09244907E-7*T^6'},{'11.5','70.0','2.31812396-0.651004593*T^1+0.0639186768*T^2-0.00235599461*T^3+4.59920485E-5*T^4-4.57987987E-7*T^5+1.82674526E-9*T^6'},{'70.0','273.16','-2.87247471+0.273056352*T^1-0.00136525917*T^2+5.66438347E-6*T^3-8.66255134E-9*T^4'}}"/>
+          <set name="argunit" value="K"/>
+          <set name="fununit" value="J/(mol*K)"/>
+        </func>
+        <func tag="VP_solid_1" oper="Piecewise">
+          <label label="Piecewise 5"/>
+          <set name="arg" value="T"/>
+          <set name="pieces" value="{{'200.0','270.0','(exp((-1.71261137e+04/T-9.23526500e+01*log10(T)+2.83863200e+02+9.15570702e+07/T^3)*log(10.0)))*1.33320000e+02'}}"/>
+          <set name="argunit" value="K"/>
+          <set name="fununit" value="Pa"/>
+        </func>
+        <func tag="rho_solid_1" oper="Piecewise">
+          <label label="Piecewise 6"/>
+          <set name="arg" value="T"/>
+          <set name="pieces" value="{{'73.0','273.15','933.6953+0.03673267*T^1-3.86832E-4*T^2+8.837162E-8*T^3'}}"/>
+          <set name="argunit" value="K"/>
+          <set name="fununit" value="kg/m^3"/>
+        </func>
+        <func tag="TD_solid_1" oper="Piecewise">
+          <label label="Piecewise 7"/>
+          <set name="arg" value="T"/>
+          <set name="pieces" value="{{'73.0','148.0','1.52950747E-4-5.14653071E-6*T^1+7.49378135E-8*T^2-5.5905192E-10*T^3+2.10051556E-12*T^4-3.16082513E-15*T^5'},{'148.0','273.16','2.85095739E-5-3.73934004E-7*T^1+2.10289074E-9*T^2-5.67221464E-12*T^3+6.008684E-15*T^4'}}"/>
+          <set name="argunit" value="K"/>
+          <set name="fununit" value="m^2/s"/>
+        </func>
+        <set name="thermalconductivity" value="{'k_solid_1(T)','0','0','0','k_solid_1(T)','0','0','0','k_solid_1(T)'}"/>
+        <setPropertyInfo name="thermalconductivity" info="&#x5f15;&#x7528;: R.G. Ross, P. Andersson and G. Baeckstroem, High Temperatures-High Pressures, v9, p87 (1977) and D.S. Dillard and K.D. Timmerhaus, p35 in Heat Flow below 100K, published by International Institut of Refrigeration, Paris (1965) and G.E. Childs, L.J. Ericks and R.L. Powell, NBS Monograph 131, p519 (1973)&#xa;&#x6ce8;: Tmp near 0C (273K), 5% error"/>
+        <set name="Syt" value="Syt_solid_tension_1(T)"/>
+        <setPropertyInfo name="Syt" info="&#x5f15;&#x7528;: J.J. Petrovic, Journal of Materials Science, v38, No. 1, p1 (2003)&#xa;&#x6ce8;: tested at an unknown strain rate in tension, Tmp near 0C (273K)"/>
+        <set name="thermalexpansioncoefficient" value="{'(alpha_solid_1(T)+(Tempref-273[K])*if(abs(T-Tempref)&gt;1e-3,(alpha_solid_1(T)-alpha_solid_1(Tempref))/(T-Tempref),d(alpha_solid_1(T),T)))/(1+alpha_solid_1(Tempref)*(Tempref-273[K]))','0','0','0','(alpha_solid_1(T)+(Tempref-273[K])*if(abs(T-Tempref)&gt;1e-3,(alpha_solid_1(T)-alpha_solid_1(Tempref))/(T-Tempref),d(alpha_solid_1(T),T)))/(1+alpha_solid_1(Tempref)*(Tempref-273[K]))','0','0','0','(alpha_solid_1(T)+(Tempref-273[K])*if(abs(T-Tempref)&gt;1e-3,(alpha_solid_1(T)-alpha_solid_1(Tempref))/(T-Tempref),d(alpha_solid_1(T),T)))/(1+alpha_solid_1(Tempref)*(Tempref-273[K]))'}"/>
+        <setPropertyInfo name="thermalexpansioncoefficient" info="&#x5f15;&#x7528;: R.W. Powell, Proceedings of the Royal Society (London), A247, p464 (1958)&#xa;&#x6ce8;: the reference temperature is 0C (273K), Tmp near 0C (273K)&#xa;&#x53c2;&#x8003;&#x6e29;&#x5ea6;: 273.15[K]"/>
+        <set name="heatcapacity" value="C_solid_1(T)"/>
+        <setPropertyInfo name="heatcapacity" info="&#x5f15;&#x7528;: International Critical Tables, Editor E.W. Washburn, McGraw-Hill, v5, p95 (1929) and V.J. Johnson, A Compendium Of The Properties Of Materials At Low Temperature (PHASE 1) Part 2. Properties Of Solids, WADD TR60-56, pt 2, AD0249786 (1960) available online at http://contrails.iit.edu/reports/6593&#xa;&#x6ce8;: Tmp near 0C (273K)"/>
+        <set name="HC" value="HC_solid_1(T)"/>
+        <setPropertyInfo name="HC" info="&#x5f15;&#x7528;: International Critical Tables, Editor E.W. Washburn, McGraw-Hill, v5, p95 (1929) and V.J. Johnson, A Compendium Of The Properties Of Materials At Low Temperature (PHASE 1) Part 2. Properties Of Solids, WADD TR60-56, pt 2, AD0249786 (1960) available online at http://contrails.iit.edu/reports/6593&#xa;&#x6ce8;: Tmp near 0C (273K)"/>
+        <set name="VP" value="VP_solid_1(T)"/>
+        <setPropertyInfo name="VP" info="&#x5f15;&#x7528;: K.N. Marsh, Recommended Reference Materials for the Realization of Physicochemical Properties, Blackwell Publications, Oxford (1987)&#xa;&#x6ce8;: Tmp near 0C (273K)"/>
+        <set name="density" value="rho_solid_1(T)"/>
+        <setPropertyInfo name="density" info="&#x5f15;&#x7528;: R.W. Powell, Proceedings of the Royal Society (London), A247, p464 (1958)&#xa;&#x6ce8;: Tmp near 0C (273K), calculated from the linear expansion and the room temperature density"/>
+        <set name="TD" value="TD_solid_1(T)"/>
+        <setPropertyInfo name="TD" info="&#x5f15;&#x7528;: calculated from the thermal conductivity, density, and specific heat&#xa;&#x6ce8;: Tmp near 0C (273K)"/>
+        <set name="emissivity" value="0.82"/>
+        <addInput quantity="temperature"/>
+        <addInput quantity="strainreferencetemperature"/>
+      </propertyGroup>
+      <propertyGroup tag="ThermalExpansion" type="ThermalExpansion" descr="&#x70ed;&#x81a8;&#x80c0;">
+        <func tag="dL_solid_1" oper="Piecewise">
+          <label label="Piecewise"/>
+          <set name="arg" value="T"/>
+          <set name="pieces" value="{{'73.0','273.15','-0.00620129292-1.12020979E-5*T^1+1.24125874E-7*T^2'}}"/>
+          <set name="argunit" value="K"/>
+        </func>
+        <func tag="CTE_solid_1" oper="Piecewise">
+          <label label="Piecewise 1"/>
+          <set name="arg" value="T"/>
+          <set name="pieces" value="{{'73.0','273.16','-1.12021E-5+2.482518E-7*T^1'}}"/>
+          <set name="argunit" value="K"/>
+          <set name="fununit" value="1/K"/>
+        </func>
+        <set name="alphatan" value="{'CTE_solid_1(T)','0','0','0','CTE_solid_1(T)','0','0','0','CTE_solid_1(T)'}"/>
+        <setPropertyInfo name="alphatan" info="&#x5f15;&#x7528;: R.W. Powell, Proceedings of the Royal Society (London), A247, p464 (1958)&#xa;&#x6ce8;: Tmp near 0C (273K)"/>
+        <set name="dL" value="{'(dL_solid_1(T)-dL_solid_1(Tempref))/(1+dL_solid_1(Tempref))','0','0','0','(dL_solid_1(T)-dL_solid_1(Tempref))/(1+dL_solid_1(Tempref))','0','0','0','(dL_solid_1(T)-dL_solid_1(Tempref))/(1+dL_solid_1(Tempref))'}"/>
+        <setPropertyInfo name="dL" info="&#x5f15;&#x7528;: R.W. Powell, Proceedings of the Royal Society (London), A247, p464 (1958)&#xa;&#x6ce8;: the reference temperature is 0C (273K), Tmp near 0C (273K)&#xa;&#x53c2;&#x8003;&#x6e29;&#x5ea6;: 273.15[K]"/>
+        <addInput quantity="temperature"/>
+        <addInput quantity="strainreferencetemperature"/>
+      </propertyGroup>
+      <propertyGroup tag="Enu" type="Enu" descr="&#x6768;&#x6c0f;&#x6a21;&#x91cf;&#x548c;&#x6cca;&#x677e;&#x6bd4;">
+        <func tag="E" oper="Piecewise">
+          <label label="Piecewise"/>
+          <set name="arg" value="T"/>
+          <set name="pieces" value="{{'77.0','180.0','-7.94816471E9+5.865587E8*T^1-9678687.0*T^2+76173.69*T^3-288.8806*T^4+0.4222948*T^5'},{'180.0','263.16','8.799729E9+4.30306E7*T^1-921506.9*T^2+4173.573*T^3-5.906696*T^4'}}"/>
+          <set name="argunit" value="K"/>
+          <set name="fununit" value="Pa"/>
+        </func>
+        <set name="E" value="E(T)"/>
+        <setPropertyInfo name="E" info="&#x5f15;&#x7528;: H. Watanabe, Y. Hagura, M. Ishikawa, T. Mihori and Y. Sakai, Journal of Food Process Engineering, v14, p1 (1991)&#xa;&#x6ce8;: Tmp near 0C (273K), water was boiled to degas"/>
+        <set name="nu" value="0.3"/>
+        <addInput quantity="temperature"/>
+      </propertyGroup>
+      <label label="H2O (water) [solid,tension]"/>
+      <set name="info" value="{{'&#x7ec4;&#x5206;','','11.19 H, 88.81 O (wt%) or 66.67 H, 33.33 O (at%), MW = 18.02 g/mol'}}"/>
+    </material>
+    <material tag="soild" type="Common" component="">
+      <label label="solid"/>
+      <propertyGroup tag="def">
+        <set name="thermalconductivity" value="{'lambda_s','0','0','0','lambda_s','0','0','0','lambda_s'}"/>
+        <set name="heatcapacity" value="Cs"/>
+        <set name="density" value="rho_s"/>
+      </propertyGroup>
+    </material>
+    <material tag="mat4" type="Common" component="">
+      <propertyGroup tag="Enu" type="Enu" descr="Young's modulus and Poisson's ratio">
+        <label label="Young's modulus and Poisson's ratio"/>
+        <set name="E" value="2[GPa]"/>
+        <set name="nu" value="0.25"/>
+      </propertyGroup>
+      <label label="Granite"/>
+      <set name="family" value="custom"/>
+      <set name="customspecular" valueDouble="{0.9803921568627451,0.9803921568627451,0.9803921568627451}"/>
+      <set name="diffuse" value="custom"/>
+      <set name="customdiffuse" valueDouble="{0.7058823529411765,0.6666666666666666,0.6666666666666666}"/>
+      <set name="ambient" value="custom"/>
+      <set name="customambient" valueDouble="{0.47058823529411764,0.47058823529411764,0.47058823529411764}"/>
+      <set name="noise" valueBoolean="true"/>
+      <set name="noisescale" valueDouble="0.6"/>
+      <set name="noisefreq" valueDouble="1.7"/>
+      <set name="fresnel" valueDouble="0.3"/>
+      <set name="roughness" valueDouble="0.6"/>
+      <set name="diffusewrap" valueInt="0"/>
+      <set name="reflectance" valueInt="0"/>
+      <propertyGroup tag="def">
+        <label label="Basic"/>
+        <set name="thermalexpansioncoefficient" value="{'7e-6[1/K]','0','0','0','7e-6[1/K]','0','0','0','7e-6[1/K]'}"/>
+        <set name="heatcapacity" value="850[J/(kg*K)]"/>
+        <set name="density" value="2600[kg/m^3]"/>
+        <set name="thermalconductivity" value="{'2.9[W/(m*K)]','0','0','0','2.9[W/(m*K)]','0','0','0','2.9[W/(m*K)]'}"/>
+      </propertyGroup>
+    </material>
+    <material tag="pmat1" type="PorousMedia" component="comp1">
+      <propertyGroup tag="def">
+        <func tag="pw1" oper="Piecewise">
+          <label label="&#x5b63;&#x8282;&#x51bb;&#x571f;"/>
+          <set name="funcname" value="rho_prho"/>
+          <set name="arg" value="T"/>
+          <set name="pieces" value="{{'270','271.15','rho_psi'},{'271.15','274.15','rho_psi+(rho_psw-rho_psi)*f_phtr(T)'},{'274.15','275','rho_psw'}}"/>
+          <set name="argunit" value="K"/>
+          <set name="fununit" value="kg/m^3"/>
+        </func>
+        <func tag="pw2" oper="Piecewise">
+          <label label="&#x5b63;&#x8282;&#x51bb;&#x571f;_&#x6768;&#x6c0f;&#x6a21;&#x91cf;"/>
+          <set name="funcname" value="E_p"/>
+          <set name="arg" value="T"/>
+          <set name="pieces" value="{{'270','271.15','E_soil'},{'271.15','274.15','E_soil+(E_soil_w-E_soil)*f_phtr(T)'},{'274.15','275','E_soil_w'}}"/>
+          <set name="argunit" value="K"/>
+          <set name="fununit" value="Pa"/>
+        </func>
+        <set name="hydraulicpermeability" value="{'kappa_w','0','0','0','kappa_w','0','0','0','kappa_w'}"/>
+        <set name="density" value="def.rho_prho(T)"/>
+      </propertyGroup>
+      <propertyGroup tag="Enu" type="Enu" descr="&#x6768;&#x6c0f;&#x6a21;&#x91cf;&#x548c;&#x6cca;&#x677e;&#x6bd4;">
+        <set name="E" value="def.E_p(T)"/>
+        <set name="nu" value="nu_soil"/>
+      </propertyGroup>
+      <propertyGroup tag="Soil" type="Soil" descr="&#x571f;&#x58e4;&#x6750;&#x6599;">
+        <set name="cohesion0" value="root.comp1.C"/>
+        <set name="phis" value="root.comp1.PHI"/>
+        <addInput quantity="effectiveplasticstrain"/>
+      </propertyGroup>
+      <feature tag="fluid1" type="Fluid" component="comp1"/>
+      <feature tag="solid1" type="Solid" component="comp1">
+        <set name="link" value="soild"/>
+        <set name="vfrac" value="1-epsilon_p"/>
+        <propertyGroup tag="def">
+          <set name="thermalconductivity" value="{'11','0','0','0','11','0','0','0','11'}"/>
+          <set name="density" value="2459"/>
+          <set name="heatcapacity" value="1711.5"/>
+          <set name="emissivity" value="0.2"/>
+        </propertyGroup>
+      </feature>
+      <feature tag="imfluid1" type="ImFluid" component="comp1">
+        <set name="vfrac" value="epsilon_p*Sw_res"/>
+      </feature>
+      <label label="frozen"/>
+    </material>
+    <material tag="pmat2" type="PorousMedia" component="comp1">
+      <propertyGroup tag="def">
+        <func tag="pw1" oper="Piecewise">
+          <label label="&#x51bb;&#x571f;&#x5bc6;&#x5ea6;"/>
+          <set name="funcname" value="rho_IS"/>
+          <set name="arg" value="T"/>
+          <set name="pieces" value="{{'270','271.15','rho_si'},{'271.15','274.15','rho_si+(rho_sw-rho_si)*f_phtr(T)'},{'274.15','275','rho_sw'}}"/>
+          <set name="argunit" value="K"/>
+          <set name="fununit" value="kg/m^3"/>
+        </func>
+        <func tag="pw2" oper="Piecewise">
+          <label label="&#x5b63;&#x8282;&#x51bb;&#x571f;_&#x6768;&#x6c0f;&#x6a21;&#x91cf;"/>
+          <set name="funcname" value="E_pi"/>
+          <set name="arg" value="T"/>
+          <set name="pieces" value="{{'270','271.15','E_soil_T_i'},{'271.15','274.15','E_soil_T_i+(E_soil_w-E_soil_T_i)*f_phtr(T)'},{'274.15','275','E_soil_w'}}"/>
+          <set name="argunit" value="K"/>
+          <set name="fununit" value="Pa"/>
+        </func>
+        <set name="hydraulicpermeability" value="{'kappa_I','0','0','0','kappa_I','0','0','0','kappa_I'}"/>
+        <set name="density" value="def.rho_IS(T)"/>
+      </propertyGroup>
+      <propertyGroup tag="Enu" type="Enu" descr="&#x6768;&#x6c0f;&#x6a21;&#x91cf;&#x548c;&#x6cca;&#x677e;&#x6bd4;">
+        <set name="E" value="def.E_pi(T)"/>
+        <set name="nu" value="nu_ice"/>
+      </propertyGroup>
+      <propertyGroup tag="Soil" type="Soil" descr="&#x571f;&#x58e4;&#x6750;&#x6599;">
+        <set name="cohesion0" value="root.comp1.C_i"/>
+        <set name="phis" value="root.comp1.PHI_i"/>
+        <addInput quantity="effectiveplasticstrain"/>
+      </propertyGroup>
+      <feature tag="fluid1" type="Fluid" component="comp1"/>
+      <feature tag="solid1" type="Solid" component="comp1">
+        <propertyGroup tag="def">
+          <func tag="pw1" oper="Piecewise">
+            <label label="K"/>
+            <set name="funcname" value="K"/>
+            <set name="arg" value="T"/>
+            <set name="pieces" value="{{'-273','0','0.52'},{'0','100','1.1'}}"/>
+            <set name="argunit" value="degC"/>
+            <set name="fununit" value="W/(m*K)"/>
+          </func>
+          <func tag="pw2" oper="Piecewise">
+            <label label="C"/>
+            <set name="funcname" value="C"/>
+            <set name="arg" value="T"/>
+            <set name="pieces" value="{{'-273.15','0','1293.5'},{'0','100','1711.5'}}"/>
+            <set name="argunit" value="degC"/>
+            <set name="fununit" value="J/(kg*K)"/>
+          </func>
+          <func tag="pw3" oper="Piecewise">
+            <label label="rho"/>
+            <set name="funcname" value="rho"/>
+            <set name="arg" value="T"/>
+            <set name="pieces" value="{{'-273.15','0','2455.8'},{'0','100','2459'}}"/>
+            <set name="argunit" value="degC"/>
+            <set name="fununit" value="kg/m^3"/>
+          </func>
+          <set name="thermalconductivity" value="{'def.K(T)','0','0','0','def.K(T)','0','0','0','def.K(T)'}"/>
+          <set name="density" value="def.rho(T)"/>
+          <set name="heatcapacity" value="def.C(T)"/>
+        </propertyGroup>
+        <set name="link" value="soild"/>
+        <set name="vfrac" value="1-epsilon_I"/>
+      </feature>
+      <feature tag="imfluid1" type="ImFluid" component="comp1">
+        <set name="vfrac" value="epsilon_I*Sw_ri"/>
+      </feature>
+      <label label="Buried ICE"/>
+    </material>
+    <material tag="pmat3" type="PorousMedia" component="comp1">
+      <propertyGroup tag="Enu" type="Enu" descr="&#x6768;&#x6c0f;&#x6a21;&#x91cf;&#x548c;&#x6cca;&#x677e;&#x6bd4;">
+        <set name="E" value="2[GPa]"/>
+        <set name="nu" value="0.25"/>
+      </propertyGroup>
+      <propertyGroup tag="Soil" type="Soil" descr="&#x571f;&#x58e4;&#x6750;&#x6599;">
+        <set name="cohesion0" value="root.comp1.C_r"/>
+        <set name="phis" value="root.comp1.PHI_r"/>
+        <addInput quantity="effectiveplasticstrain"/>
+      </propertyGroup>
+      <feature tag="fluid1" type="Fluid" component="comp1"/>
+      <feature tag="solid1" type="Solid" component="comp1">
+        <propertyGroup tag="def">
+          <func tag="pw1" oper="Piecewise">
+            <label label="K"/>
+            <set name="funcname" value="K"/>
+            <set name="arg" value="T"/>
+            <set name="pieces" value="{{'-273','0','0.52'},{'0','100','1.1'}}"/>
+            <set name="argunit" value="degC"/>
+            <set name="fununit" value="W/(m*K)"/>
+          </func>
+          <func tag="pw2" oper="Piecewise">
+            <label label="C"/>
+            <set name="funcname" value="C"/>
+            <set name="arg" value="T"/>
+            <set name="pieces" value="{{'-273.15','0','1293.5'},{'0','100','1711.5'}}"/>
+            <set name="argunit" value="degC"/>
+            <set name="fununit" value="J/(kg*K)"/>
+          </func>
+          <func tag="pw3" oper="Piecewise">
+            <label label="rho"/>
+            <set name="funcname" value="rho"/>
+            <set name="arg" value="T"/>
+            <set name="pieces" value="{{'-273.15','0','2455.8'},{'0','100','2459'}}"/>
+            <set name="argunit" value="degC"/>
+            <set name="fununit" value="kg/m^3"/>
+          </func>
+          <set name="thermalconductivity" value="{'def.K(T)','0','0','0','def.K(T)','0','0','0','def.K(T)'}"/>
+          <set name="density" value="def.rho(T)"/>
+          <set name="heatcapacity" value="def.C(T)"/>
+        </propertyGroup>
+        <set name="link" value="mat4"/>
+        <set name="vfrac" value="1-epsilon_p"/>
+      </feature>
+      <feature tag="imfluid1" type="ImFluid" component="comp1">
+        <set name="vfrac" value="epsilon_p*Sw_res"/>
+      </feature>
+      <label label="Rock"/>
+      <propertyGroup tag="def">
+        <set name="hydraulicpermeability" value="{'kappa_w','0','0','0','kappa_w','0','0','0','kappa_w'}"/>
+        <set name="density" value="2600[kg/m^3]"/>
+      </propertyGroup>
+    </material>
+  </model>
+</archive>
+
